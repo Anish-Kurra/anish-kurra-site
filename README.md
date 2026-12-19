@@ -14,4 +14,6 @@ The nav and footer are repeated in every page, so change them in all six files.
 
 ## Security headers
 
-`vercel.json` sets CSP, HSTS, and the other security headers for every path. The CSP allows scripts only from the site itself, so keep JavaScript in files under `assets/` rather than inline.
+`vercel.json` sets CSP, HSTS, and the other security headers for every path. The CSP allows scripts only from the site itself, so keep JavaScript in files under `assets/` rather than inline. Trusted Types are enforced too, so scripts must not write HTML strings into the page (`innerHTML`, `document.write`); set text and attributes instead.
+
+`.well-known/security.txt` tells people who find a vulnerability how to report it. Its `Expires` date must be moved forward before it passes (currently 2027-12-31).
